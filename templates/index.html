@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        PostgreSQL AI Agent
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <h1>
+        PostgreSQL AI Agent
+    </h1>
+
+
+    <p class="subtitle">
+
+        Ask questions about the DVDRental database
+        using natural language.
+
+    </p>
+
+
+    <form method="POST">
+
+        <textarea
+            name="question"
+            placeholder="Example: Who are the top 5 customers by total payment?"
+            required
+        >{{ question }}</textarea>
+
+
+        <button type="submit">
+
+            Ask Database
+
+        </button>
+
+    </form>
+
+
+    {% if sql %}
+
+    <div class="section">
+
+        <h3>
+            Generated SQL
+        </h3>
+
+        <pre>{{ sql }}</pre>
+
+        {% if corrected %}
+
+        <p class="info">
+
+            The first SQL query failed and the agent corrected it.
+
+        </p>
+
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+
+    {% if result %}
+
+    <div class="section">
+
+        <h3>
+            Database Result
+        </h3>
+
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        {% for column in result.columns %}
+
+                        <th>
+                            {{ column }}
+                        </th>
+
+                        {% endfor %}
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for row in result.rows %}
+
+                    <tr>
+
+                        {% for value in row %}
+
+                        <td>
+                            {{ value }}
+                        </td>
+
+                        {% endfor %}
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+    {% if answer %}
+
+    <div class="section answer-box">
+
+        <h3>
+            AI Answer
+        </h3>
+
+        <div class="answer">
+
+            {{ answer }}
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+    {% if error %}
+
+    <div class="error-box">
+
+        <strong>Error:</strong>
+
+        {{ error }}
+
+    </div>
+
+    {% endif %}
+
+
+</div>
+
+
+</body>
+
+</html>
